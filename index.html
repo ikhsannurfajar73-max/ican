@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - M.Ikhsan Nur Fajar</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== CSS VARIABLES (Ubah warna tema di sini) ==================== */
+        :root {
+            --bg-color: #0f0f1e;
+            --secondary-bg-color: #1a1a2e;
+            --text-color: #e0e0e0;
+            --primary-color: #00d4ff; /* Warna aksen utama (Cyan) */
+            --primary-color-dark: #0099cc;
+            --card-bg-color: #16213e;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), #a855f7); /* Gradien warna */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), #a855f7);
+            border-radius: 2px;
+        }
+
+        /* ==================== NAVIGATION BAR (BARU) ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 15, 30, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* ==================== HERO / HOME SECTION ==================== */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100vh;
+            padding-top: 60px; /* Memberi ruang untuk nav bar */
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 25px var(--primary-color);
+            margin-bottom: 1.5rem;
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px var(--primary-color-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin: 0 0.75rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        #about {
+            background-color: var(--secondary-bg-color);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* ==================== SKILLS SECTION (DIPERBAIKI) ==================== */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Diperlebar untuk menampung deskripsi */
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+            background-color: rgba(0, 212, 255, 0.1);
+        }
+
+        .skill-card:active {
+            transform: translateY(-5px) scale(0.98);
+            box-shadow: 0 5px 10px rgba(0, 212, 255, 0.2);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ----- Gaya Baru untuk Deskripsi Keahlian ----- */
+        .skill-card .skill-desc {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.4;
+        }
+        /* ------------------------------------------ */
+        
+        /* ==================== EDUCATION SECTION (BARU) ==================== */
+        #education {
+            background-color: var(--secondary-bg-color);
+        }
+
+        .education-container {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .education-item {
+            background-color: var(--card-bg-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+        }
+
+        .education-item h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            margin: 0.2rem 0;
+            color: #ccc;
+        }
+
+        .education-item .year {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* ==================== PERSONAL DATA SECTION (BARU) ==================== */
+        #personal-data {
+            background-color: var(--bg-color);
+        }
+
+        .personal-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .data-item {
+            background-color: var(--card-bg-color);
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .data-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .data-item .data-label {
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        /* ==================== PROJECTS SECTION ==================== */
+        #projects {
+            background-color: var(--secondary-bg-color);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg-color);
+            border-radius: 15px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        /* --- Gaya Khusus untuk Game Ular --- */
+        #snake-canvas {
+            background-color: #111;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+        .game-controls {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .game-controls button {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .game-controls button:hover {
+            background-color: var(--primary-color-dark);
+        }
+
+        /* --- Gaya Khusus untuk Kalkulator --- */
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .calc-display {
+            grid-column: span 4;
+            background-color: #111;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            padding: 0.8rem;
+            text-align: right;
+            border-radius: 5px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 8px;
+        }
+        .calculator button {
+            padding: 1rem;
+            font-size: 1rem;
+            background-color: #333;
+            color: var(--text-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .calculator button:hover {
+            background-color: #555;
+        }
+        .calculator .operator {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+        }
+        .calculator .operator:hover {
+            background-color: var(--primary-color-dark);
+        }
+        .calculator .clear {
+            grid-column: span 2;
+            background-color: #f44336;
+        }
+        .calculator .equals {
+            grid-column: span 2;
+            background-color: #4CAF50;
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        #contact {
+            text-align: center;
+        }
+
+        .contact-container {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background-color: var(--card-bg-color);
+            padding: 1.5rem 2.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            background-color: rgba(0, 212, 255, 0.1);
+        }
+
+        .contact-item a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            section { padding: 4rem 0; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .profile-img { width: 250px; height: 250px; }
+            .skills-container { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .projects-container { grid-template-columns: 1fr; }
+            .personal-data-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION BAR (BARU) ==================== -->
+    <nav>
+        <div class="container">
+            <div class="nav-logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#skills" class="nav-link">Keahlian</a></li>
+                <li><a href="#education" class="nav-link">Pendidikan</a></li>
+                <li><a href="#personal-data" class="nav-link">Data Diri</a></li>
+                <li><a href="#projects" class="nav-link">Proyek</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME / HERO SECTION ==================== -->
+    <header id="home">
+        <div class="container">
+            <img src="https://i.ibb.co/L8Qb14R/profile-pic.jpg" alt="Profile Picture" class="profile-img">
+            <div class="hero-text">
+                <h1>M.Ikhsan Nur Fajar</h1>
+                <p>Web Developer & Video Editor</p>
+                <div class="social-links">
+                    <!-- GANTI '#' dengan link profil Anda -->
+                    <a href="https://instagram.com/username_anda" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://linkedin.com/in/username_anda" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/username_anda" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about">
+            <div class="container">
+                <h2>Tentang Saya</h2>
+                <div class="about-content">
+                    <p>
+                        Halo! Saya seorang web developer yang antusias dengan teknologi modern dan desain yang bersih. Selain itu, saya juga memiliki passion di bidang kreatif, terutama dalam editing video menggunakan tools seperti CapCut dan Alight Motion. Saya selalu bersemangat untuk belajar hal-hal baru dan mengembangkan keterampilan saya dalam menciptakan pengalaman digital yang menarik.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SKILLS SECTION (DIPERBAIKI) ==================== -->
+        <section id="skills">
+            <div class="container">
+                <h2>Keahlian</h2>
+                <div class="skills-container">
+                    <!-- Kartu Keahlian 1 -->
+                    <div class="skill-card">
+                        <i class="fab fa-html5"></i>
+                        <h3>HTML</h3>
+                        <!-- ----- DESKRIPSI BARU ----- -->
+                        <p class="skill-desc">Membangun struktur dan kerangka dasar sebuah halaman web yang semantik dan mudah diakses.</p>
+                        <!-- -------------------------- -->
+                    </div>
+                    <!-- Kartu Keahlian 2 -->
+                    <div class="skill-card">
+                        <i class="fab fa-css3-alt"></i>
+                        <h3>CSS</h3>
+                        <!-- ----- DESKRIPSI BARU ----- -->
+                        <p class="skill-desc">Mendesain tampilan visual website yang menarik, responsif, dan animasi yang halus.</p>
+                        <!-- -------------------------- -->
+                    </div>
+                    <!-- Kartu Keahlian 3 -->
+                    <div class="skill-card">
+                        <i class="fas fa-video"></i>
+                        <h3>CapCut</h3>
+                        <!-- ----- DESKRIPSI BARU ----- -->
+                        <p class="skill-desc">Mengedit video pendek untuk media sosial dengan transisi, efek, dan musik yang tren.</p>
+                        <!-- -------------------------- -->
+                    </div>
+                    <!-- Kartu Keahlian 4 -->
+                    <div class="skill-card">
+                        <i class="fas fa-film"></i>
+                        <h3>Alight Motion</h3>
+                        <!-- ----- DESKRIPSI BARU ----- -->
+                        <p class="skill-desc">Membuat animasi grafis dan motion design yang kompleks untuk video dan konten kreatif.</p>
+                        <!-- -------------------------- -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION SECTION (BARU & DIPERBAIKI) ==================== -->
+        <section id="education">
+            <div class="container">
+                <h2>Riwayat Pendidikan</h2>
+                <div class="education-container">
+                    <!-- GANTI DATA PENDIDIKAN ANDA DI BAWAH INI -->
+                    
+                    <!-- Riwayat SD -->
+                    <div class="education-item">
+                        <h3>SDN Cilendek 1</h3>
+                        <p class="year">2017 - 2023</p>
+                        <p></p> <!-- Kosongkan jika tidak ada jurusan -->
+                    </div>
+
+                    <!-- Riwayat SMP -->
+                    <div class="education-item">
+                        <h3>SMP Al-Ghazaly</h3>
+                        <p class="year">2023- 2025</p>
+                        <p></p> <!-- Kosongkan jika tidak ada jurusan -->
+                    </div>
+
+                    <!-- Riwayat SMK -->
+                    <div class="education-item">
+                        <h3>SMK INFOKOM kota bogor</h3>
+                        <p class="year">2025-2027</p>
+                        <p>Rekayasa Perangkat Lunak</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PERSONAL DATA SECTION (BARU) ==================== -->
+        <section id="personal-data">
+            <div class="container">
+                <h2>Data Diri</h2>
+                <div class="personal-data-grid">
+                    <!-- GANTI DATA DIRI ANDA -->
+                    <div class="data-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <span class="data-label">Nama Lengkap:</span>
+                            <span>M. Ikhsan Nur Fajar</span>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <span class="data-label">Tanggal Lahir:</span>
+                            <span>28 Juli 2010</span>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <span class="data-label">Alamat:</span>
+                            <span>Bogor, Indonesia</span>
+                        </div>
+                    </div>
+                    <div class="data-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <span class="data-label">Email:</span>
+                            <span>ikhsan.nur@example.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECTS SECTION ==================== -->
+        <section id="projects">
+            <div class="container">
+                <h2>Proyek Interaktif</h2>
+                <div class="projects-container">
+                    
+                    <!-- Kartu Proyek 1: Game Ular -->
+                    <div class="project-card">
+                        <h3>🐍 Game Ular</h3>
+                        <canvas id="snake-canvas" width="200" height="200"></canvas>
+                        <div class="game-controls">
+                            <button id="start-snake">Start Game</button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Proyek 2: Kalkulator -->
+                    <div class="project-card">
+                        <h3>🧮 Kalkulator</h3>
+                        <div class="calculator">
+                            <div class="calc-display" id="calc-display">0</div>
+                            <button class="clear" onclick="clearDisplayCalc()">C</button>
+                            <button class="operator" onclick="appendToDisplay('/')">/</button>
+                            <button class="operator" onclick="appendToDisplay('*')">*</button>
+                            <button onclick="appendToDisplay('7')">7</button>
+                            <button onclick="appendToDisplay('8')">8</button>
+                            <button onclick="appendToDisplay('9')">9</button>
+                            <button class="operator" onclick="appendToDisplay('-')">-</button>
+                            <button onclick="appendToDisplay('4')">4</button>
+                            <button onclick="appendToDisplay('5')">5</button>
+                            <button onclick="appendToDisplay('6')">6</button>
+                            <button class="operator" onclick="appendToDisplay('+')">+</button>
+                            <button onclick="appendToDisplay('1')">1</button>
+                            <button onclick="appendToDisplay('2')">2</button>
+                            <button onclick="appendToDisplay('3')">3</button>
+                            <button onclick="appendToDisplay('.')">.</button>
+                            <button onclick="appendToDisplay('0')">0</button>
+                            <button class="equals" onclick="calculateResult()">=</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact">
+            <div class="container">
+                <h2>Hubungi Saya</h2>
+                <p>Ada proyek atau sekadar ingin say halo? Jangan ragu untuk menghubungi saya!</p>
+                <div class="contact-container">
+                    <!-- GANTI '6281234567890' dengan nomor WA Anda -->
+                    <div class="contact-item">
+                        <a href="https://wa.me/6281234567890" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                    <!-- GANTI 'username_anda' dengan username IG Anda -->
+                    <div class="contact-item">
+                        <a href="https://instagram.com/username_anda" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                    <!-- GANTI 'email@example.com' dengan alamat email Anda -->
+                    <div class="contact-item">
+                        <a href="mailto:email@example.com">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ikhsan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ============================================
+        // 1. JAVASCRIPT UNTUK NAVIGASI AKTIF (BARU)
+        // ============================================
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+
+        // ============================================
+        // 2. JAVASCRIPT UNTUK GAME ULAR
+        // ============================================
+        const canvas = document.getElementById('snake-canvas');
+        const ctx = canvas.getContext('2d');
+        const startButton = document.getElementById('start-snake');
+
+        const box = 10;
+        const rows = canvas.height / box;
+        const cols = canvas.width / box;
+
+        let snake, food, score, direction, game;
+
+        const initGame = () => {
+            snake = [{ x: 9 * box, y: 10 * box }];
+            food = { x: Math.floor(Math.random() * cols) * box, y: Math.floor(Math.random() * rows) * box };
+            score = 0;
+            direction = null;
+            if (game) clearInterval(game);
+        };
+
+        const draw = () => {
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < snake.length; i++) {
+                ctx.fillStyle = (i === 0) ? 'var(--primary-color)' : '#fff';
+                ctx.fillRect(snake[i].x, snake[i].y, box, box);
+                ctx.strokeStyle = '#000';
+                ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+            }
+
+            ctx.fillStyle = 'red';
+            ctx.fillRect(food.x, food.y, box, box);
+
+            let snakeX = snake[0].x;
+            let snakeY = snake[0].y;
+
+            if (direction === 'LEFT') snakeX -= box;
+            if (direction === 'UP') snakeY -= box;
+            if (direction === 'RIGHT') snakeX += box;
+            if (direction === 'DOWN') snakeY += box;
+
+            if (snakeX === food.x && snakeY === food.y) {
+                food = { x: Math.floor(Math.random() * cols) * box, y: Math.floor(Math.random() * rows) * box };
+            } else {
+                snake.pop();
+            }
+
+            let newHead = { x: snakeX, y: snakeY };
+
+            if (snakeX < 0 || snakeX >= canvas.width || snakeY < 0 || snakeY >= canvas.height || collision(newHead, snake)) {
+                clearInterval(game);
+                ctx.fillStyle = 'white';
+                ctx.font = '20px Poppins';
+                ctx.fillText('Game Over!', canvas.width / 5, canvas.height / 2);
+                return;
+            }
+
+            snake.unshift(newHead);
+        };
+
+        const collision = (head, array) => {
+            for (let i = 0; i < array.length; i++) {
+                if (head.x === array[i].x && head.y === array[i].y) return true;
+            }
+            return false;
+        };
+
+        startButton.addEventListener('click', () => {
+            initGame();
+            game = setInterval(draw, 100);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!game) return;
+            const key = e.key;
+            if (key === 'ArrowLeft' && direction !== 'RIGHT') direction = 'LEFT';
+            else if (key === 'ArrowUp' && direction !== 'DOWN') direction = 'UP';
+            else if (key === 'ArrowRight' && direction !== 'LEFT') direction = 'RIGHT';
+            else if (key === 'ArrowDown' && direction !== 'UP') direction = 'DOWN';
+        });
+        
+        initGame();
+
+
+        // ============================================
+        //3. JAVASCRIPT UNTUK KALKULATOR
+        // ============================================
+        const calcDisplay = document.getElementById('calc-display');
+        let currentInput = '0';
+        let shouldResetScreen = false;
+
+        const updateDisplay = () => calcDisplay.innerText = currentInput;
+        const clearDisplayCalc = () => { currentInput = '0'; updateDisplay(); };
+        
+        const appendToDisplay = (value) => {
+            if (shouldResetScreen) { currentInput = ''; shouldResetScreen = false; }
+            if (currentInput === '0' && value !== '.') currentInput = value;
+            else currentInput += value;
+            updateDisplay();
+        };
+
+        const calculateResult = () => {
+            try {
+                currentInput = String(new Function('return ' + currentInput)());
+                shouldResetScreen = true;
+            } catch (error) {
+                currentInput = 'Error';
+                shouldResetScreen = true;
+            }
+            updateDisplay();
+        };
+        
+        updateDisplay();
+    </script>
+
+</body>
+</html>
